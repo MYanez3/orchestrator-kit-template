@@ -4,6 +4,8 @@ Template para que **Claude Code, Cursor y Codex** trabajen juntos en un proyecto
 
 **El repo es la orquestadora:** todo el estado vive en archivos de texto, sin servicios externos ni dependencias. Solo hace falta Node 20 o más nuevo.
 
+[![orchestrator-kit: el instalador arranca con el avatar en ASCII](docs/media/orchestrator-kit.gif)](docs/media/orchestrator-kit.mp4)
+
 **Cómo se usa, en 48 segundos:** [docs/media/orchestrator-kit.mp4](docs/media/orchestrator-kit.mp4) (video en inglés: instalar, crear el proyecto, ver el panel y repartir las tareas).
 
 ## Arranque
