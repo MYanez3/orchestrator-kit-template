@@ -1,0 +1,664 @@
+{
+  "version": 1,
+  "generado": "2026-10-04T03:56:56.234Z",
+  "proyecto": {
+    "nombre": "Demo · app de notas",
+    "fase": 1,
+    "spec": null,
+    "descripcion": null
+  },
+  "resumen": {
+    "total": 6,
+    "avance_pct": 58,
+    "por_estado": {
+      "pendiente": 1,
+      "en-curso": 2,
+      "bloqueada": 0,
+      "esperando-humano": 1,
+      "hecha": 2,
+      "cancelada": 0
+    }
+  },
+  "nodos": [
+    {
+      "id": "orquestadora",
+      "tipo": "orquestadora",
+      "nombre": "Orquestadora",
+      "estado": "trabajando",
+      "avance_pct": 58,
+      "tareas": {
+        "total": 6,
+        "hechas": 2,
+        "en_curso": 2,
+        "sin_dueño": 0
+      },
+      "handoffs_abiertos": 1
+    },
+    {
+      "id": "claude-code",
+      "tipo": "herramienta",
+      "nombre": "Claude Code",
+      "estado": "trabajando",
+      "tarea_actual": {
+        "id": "T-004",
+        "titulo": "Revisar el modelo de datos y la sincronización offline",
+        "estado": "en-curso",
+        "modelo": "opusplan",
+        "esfuerzo": null,
+        "avance": 0,
+        "complejidad": "compleja"
+      },
+      "otras_en_curso": [],
+      "cola": {
+        "listas": 0,
+        "esperando_dependencias": 0,
+        "bloqueadas": 0,
+        "esperando_humano": 0,
+        "hechas": 1,
+        "total": 2
+      },
+      "handoffs_entrantes": [],
+      "consumo": {
+        "plan": "Pro",
+        "confirmado": true,
+        "max_pct": 74,
+        "estado": "aviso",
+        "ventana_max": "semanal"
+      }
+    },
+    {
+      "id": "cursor",
+      "tipo": "herramienta",
+      "nombre": "Cursor",
+      "estado": "trabajando",
+      "tarea_actual": {
+        "id": "T-003",
+        "titulo": "Implementar CRUD de notas con tests",
+        "estado": "en-curso",
+        "modelo": "Composer 2.5",
+        "esfuerzo": null,
+        "avance": 50,
+        "complejidad": "rutina"
+      },
+      "otras_en_curso": [],
+      "cola": {
+        "listas": 0,
+        "esperando_dependencias": 0,
+        "bloqueadas": 0,
+        "esperando_humano": 0,
+        "hechas": 0,
+        "total": 1
+      },
+      "handoffs_entrantes": [
+        {
+          "id": "H-001",
+          "de": "codex",
+          "tarea": "T-002",
+          "estado": "abierto"
+        }
+      ],
+      "consumo": {
+        "plan": "Pro",
+        "confirmado": true,
+        "max_pct": 14,
+        "estado": "ok",
+        "ventana_max": "cursor_models"
+      }
+    },
+    {
+      "id": "codex",
+      "tipo": "herramienta",
+      "nombre": "Codex",
+      "estado": "esperando",
+      "otras_en_curso": [],
+      "cola": {
+        "listas": 0,
+        "esperando_dependencias": 1,
+        "bloqueadas": 0,
+        "esperando_humano": 1,
+        "hechas": 1,
+        "total": 3
+      },
+      "handoffs_entrantes": [],
+      "consumo": {
+        "plan": "Plus",
+        "confirmado": true,
+        "max_pct": 31,
+        "estado": "ok",
+        "ventana_max": "semanal"
+      }
+    },
+    {
+      "id": "humano",
+      "tipo": "humano",
+      "nombre": "Humano",
+      "estado": "esperando",
+      "tarea_actual": null,
+      "aprobaciones": [
+        {
+          "id": "T-006",
+          "titulo": "Crear el repo privado en GitHub",
+          "dueño": "codex",
+          "motivo": "confirmar creación del repo privado en GitHub"
+        }
+      ],
+      "handoffs_entrantes": []
+    }
+  ],
+  "aristas": [
+    {
+      "de": "orquestadora",
+      "a": "claude-code",
+      "tipo": "asignacion",
+      "activa": true
+    },
+    {
+      "de": "orquestadora",
+      "a": "cursor",
+      "tipo": "asignacion",
+      "activa": true
+    },
+    {
+      "de": "orquestadora",
+      "a": "codex",
+      "tipo": "asignacion",
+      "activa": true
+    },
+    {
+      "de": "orquestadora",
+      "a": "humano",
+      "tipo": "asignacion",
+      "activa": true
+    },
+    {
+      "de": "codex",
+      "a": "cursor",
+      "tipo": "handoff",
+      "handoff": "H-001",
+      "tarea": "T-002",
+      "estado": "abierto",
+      "activa": true
+    }
+  ],
+  "tareas": [
+    {
+      "id": "T-001",
+      "titulo": "Escribir la spec inicial",
+      "estado": "hecha",
+      "dueño": "claude-code",
+      "complejidad": "compleja",
+      "modelo": "opusplan",
+      "esfuerzo": null,
+      "prioridad": 1,
+      "depende_de": [],
+      "requiere_aprobacion": false,
+      "motivo_espera": null,
+      "spec": null,
+      "creada": "2026-10-03",
+      "actualizada": "2026-10-03",
+      "criterios": {
+        "total": 2,
+        "cumplidos": 2
+      },
+      "avance": 100,
+      "archivo": "tasks/T-001-escribir-la-spec-inicial.md",
+      "dependencias_listas": true
+    },
+    {
+      "id": "T-002",
+      "titulo": "Generar esqueleto del proyecto y CI",
+      "estado": "hecha",
+      "dueño": "codex",
+      "complejidad": "mecanica",
+      "modelo": "gpt-6-luna",
+      "esfuerzo": null,
+      "prioridad": 2,
+      "depende_de": [
+        "T-001"
+      ],
+      "requiere_aprobacion": false,
+      "motivo_espera": null,
+      "spec": null,
+      "creada": "2026-10-03",
+      "actualizada": "2026-10-03",
+      "criterios": {
+        "total": 2,
+        "cumplidos": 2
+      },
+      "avance": 100,
+      "archivo": "tasks/T-002-generar-esqueleto-del-proyecto-y-ci.md",
+      "dependencias_listas": true
+    },
+    {
+      "id": "T-003",
+      "titulo": "Implementar CRUD de notas con tests",
+      "estado": "en-curso",
+      "dueño": "cursor",
+      "complejidad": "rutina",
+      "modelo": "Composer 2.5",
+      "esfuerzo": null,
+      "prioridad": 2,
+      "depende_de": [
+        "T-002"
+      ],
+      "requiere_aprobacion": false,
+      "motivo_espera": null,
+      "spec": null,
+      "creada": "2026-10-03",
+      "actualizada": "2026-10-03",
+      "criterios": {
+        "total": 2,
+        "cumplidos": 1
+      },
+      "avance": 50,
+      "archivo": "tasks/T-003-implementar-crud-de-notas-con-tests.md",
+      "dependencias_listas": true
+    },
+    {
+      "id": "T-004",
+      "titulo": "Revisar el modelo de datos y la sincronización offline",
+      "estado": "en-curso",
+      "dueño": "claude-code",
+      "complejidad": "compleja",
+      "modelo": "opusplan",
+      "esfuerzo": null,
+      "prioridad": 2,
+      "depende_de": [
+        "T-001"
+      ],
+      "requiere_aprobacion": false,
+      "motivo_espera": null,
+      "spec": null,
+      "creada": "2026-10-03",
+      "actualizada": "2026-10-03",
+      "criterios": {
+        "total": 2,
+        "cumplidos": 0
+      },
+      "avance": 0,
+      "archivo": "tasks/T-004-revisar-el-modelo-de-datos-y-la-sincroni.md",
+      "dependencias_listas": true
+    },
+    {
+      "id": "T-005",
+      "titulo": "Formatear y ordenar imports",
+      "estado": "pendiente",
+      "dueño": "codex",
+      "complejidad": "mecanica",
+      "modelo": "gpt-6-luna",
+      "esfuerzo": null,
+      "prioridad": 3,
+      "depende_de": [
+        "T-003"
+      ],
+      "requiere_aprobacion": false,
+      "motivo_espera": null,
+      "spec": null,
+      "creada": "2026-10-03",
+      "actualizada": "2026-10-03",
+      "criterios": {
+        "total": 2,
+        "cumplidos": 0
+      },
+      "avance": 0,
+      "archivo": "tasks/T-005-formatear-y-ordenar-imports.md",
+      "dependencias_listas": false
+    },
+    {
+      "id": "T-006",
+      "titulo": "Crear el repo privado en GitHub",
+      "estado": "esperando-humano",
+      "dueño": "codex",
+      "complejidad": "mecanica",
+      "modelo": "gpt-6-luna",
+      "esfuerzo": null,
+      "prioridad": 2,
+      "depende_de": [
+        "T-002"
+      ],
+      "requiere_aprobacion": true,
+      "motivo_espera": "confirmar creación del repo privado en GitHub",
+      "spec": null,
+      "creada": "2026-10-03",
+      "actualizada": "2026-10-03",
+      "criterios": {
+        "total": 2,
+        "cumplidos": 2
+      },
+      "avance": 99,
+      "archivo": "tasks/T-006-crear-el-repo-privado-en-github.md",
+      "dependencias_listas": true
+    }
+  ],
+  "handoffs": [
+    {
+      "id": "H-001",
+      "tarea": "T-002",
+      "de": "codex",
+      "para": "cursor",
+      "estado": "abierto",
+      "fecha": "2026-10-03 21:48",
+      "modelo_sugerido": "Composer 2.5",
+      "archivo": "handoffs/H-001-T-002-codex-a-cursor.md"
+    }
+  ],
+  "eventos": [
+    {
+      "fecha": "2026-10-04 00:56",
+      "actor": "cursor",
+      "tipo": "consumo",
+      "detalle": "cursor_models: 12% → 14% (estimado)",
+      "ref": "Cursor"
+    },
+    {
+      "fecha": "2026-10-04 00:56",
+      "actor": "codex",
+      "tipo": "consumo",
+      "detalle": "sesion_5h: 22% → 26% (estimado)",
+      "ref": "Codex"
+    },
+    {
+      "fecha": "2026-10-04 00:56",
+      "actor": "claude-code",
+      "tipo": "consumo",
+      "detalle": "sesion_5h: 38% → 44% (estimado)",
+      "ref": "Claude Code"
+    },
+    {
+      "fecha": "2026-10-03 21:48",
+      "actor": "codex",
+      "tipo": "handoff",
+      "detalle": "Codex → Cursor (T-002) · abierto",
+      "ref": "H-001"
+    },
+    {
+      "fecha": "2026-10-03 21:48",
+      "actor": "codex",
+      "tipo": "esperando-humano",
+      "detalle": "confirmar creación del repo privado en GitHub",
+      "ref": "T-006"
+    },
+    {
+      "fecha": "2026-10-03 21:48",
+      "actor": "codex",
+      "tipo": "en-curso",
+      "detalle": "",
+      "ref": "T-006"
+    },
+    {
+      "fecha": "2026-10-03 21:48",
+      "actor": "orquestadora",
+      "tipo": "creada",
+      "detalle": "asignada a Codex (gpt-6-luna)",
+      "ref": "T-006"
+    },
+    {
+      "fecha": "2026-10-03 21:48",
+      "actor": "orquestadora",
+      "tipo": "creada",
+      "detalle": "asignada a Codex (gpt-6-luna)",
+      "ref": "T-005"
+    },
+    {
+      "fecha": "2026-10-03 21:48",
+      "actor": "claude-code",
+      "tipo": "en-curso",
+      "detalle": "",
+      "ref": "T-004"
+    },
+    {
+      "fecha": "2026-10-03 21:48",
+      "actor": "orquestadora",
+      "tipo": "creada",
+      "detalle": "asignada a Claude Code (opusplan)",
+      "ref": "T-004"
+    },
+    {
+      "fecha": "2026-10-03 21:48",
+      "actor": "cursor",
+      "tipo": "en-curso",
+      "detalle": "",
+      "ref": "T-003"
+    },
+    {
+      "fecha": "2026-10-03 21:48",
+      "actor": "orquestadora",
+      "tipo": "creada",
+      "detalle": "asignada a Cursor (Composer 2.5)",
+      "ref": "T-003"
+    },
+    {
+      "fecha": "2026-10-03 21:48",
+      "actor": "codex",
+      "tipo": "hecha",
+      "detalle": "esqueleto + CI verde",
+      "ref": "T-002"
+    },
+    {
+      "fecha": "2026-10-03 21:48",
+      "actor": "codex",
+      "tipo": "en-curso",
+      "detalle": "",
+      "ref": "T-002"
+    },
+    {
+      "fecha": "2026-10-03 21:48",
+      "actor": "orquestadora",
+      "tipo": "creada",
+      "detalle": "asignada a Codex (gpt-6-luna)",
+      "ref": "T-002"
+    },
+    {
+      "fecha": "2026-10-03 21:48",
+      "actor": "claude-code",
+      "tipo": "hecha",
+      "detalle": "spec aprobada por el humano",
+      "ref": "T-001"
+    },
+    {
+      "fecha": "2026-10-03 21:48",
+      "actor": "claude-code",
+      "tipo": "en-curso",
+      "detalle": "",
+      "ref": "T-001"
+    },
+    {
+      "fecha": "2026-10-03 21:48",
+      "actor": "orquestadora",
+      "tipo": "creada",
+      "detalle": "asignada a Claude Code (opusplan)",
+      "ref": "T-001"
+    }
+  ],
+  "presupuesto": {
+    "archivo": "config/ai-budget.yaml",
+    "umbrales": {
+      "aviso_pct": 70,
+      "critico_pct": 90
+    },
+    "herramientas": {
+      "claude-code": {
+        "nombre": "Claude Code",
+        "servicio": null,
+        "plan": "Pro",
+        "precio_mes": null,
+        "limites_confirmados": true,
+        "panel": null,
+        "panel_url": null,
+        "notas": null,
+        "restablecimientos_gratis": null,
+        "ventanas": [
+          {
+            "id": "sesion_5h",
+            "nombre": "Sesión 5 h",
+            "reinicio": null,
+            "proximo_reinicio": "2026-10-04 02:30",
+            "reinicio_vencido": false,
+            "consumo_pct": 44,
+            "fuente": "estimado",
+            "actualizado": "2026-10-04",
+            "estado": "ok",
+            "historial": [
+              {
+                "fecha": "2026-10-04 00:56",
+                "de": 38,
+                "a": 44,
+                "fuente": "estimado",
+                "actor": "claude-code"
+              }
+            ]
+          },
+          {
+            "id": "semanal",
+            "nombre": "Semanal",
+            "reinicio": null,
+            "proximo_reinicio": "2026-10-08 09:00",
+            "reinicio_vencido": false,
+            "consumo_pct": 74,
+            "fuente": "panel",
+            "actualizado": "2026-10-03",
+            "estado": "aviso",
+            "historial": []
+          }
+        ],
+        "max_pct": 74,
+        "ventana_max": "semanal",
+        "estado": "aviso"
+      },
+      "codex": {
+        "nombre": "Codex",
+        "servicio": null,
+        "plan": "Plus",
+        "precio_mes": null,
+        "limites_confirmados": true,
+        "panel": null,
+        "panel_url": null,
+        "notas": null,
+        "restablecimientos_gratis": null,
+        "ventanas": [
+          {
+            "id": "sesion_5h",
+            "nombre": "5 h",
+            "reinicio": null,
+            "proximo_reinicio": null,
+            "reinicio_vencido": false,
+            "consumo_pct": 26,
+            "fuente": "estimado",
+            "actualizado": "2026-10-04",
+            "estado": "ok",
+            "historial": [
+              {
+                "fecha": "2026-10-04 00:56",
+                "de": 22,
+                "a": 26,
+                "fuente": "estimado",
+                "actor": "codex"
+              }
+            ]
+          },
+          {
+            "id": "semanal",
+            "nombre": "Semanal",
+            "reinicio": null,
+            "proximo_reinicio": null,
+            "reinicio_vencido": false,
+            "consumo_pct": 31,
+            "fuente": "estimado",
+            "actualizado": "2026-10-03",
+            "estado": "ok",
+            "historial": []
+          }
+        ],
+        "max_pct": 31,
+        "ventana_max": "semanal",
+        "estado": "ok"
+      },
+      "cursor": {
+        "nombre": "Cursor",
+        "servicio": null,
+        "plan": "Pro",
+        "precio_mes": null,
+        "limites_confirmados": true,
+        "panel": null,
+        "panel_url": null,
+        "notas": null,
+        "restablecimientos_gratis": null,
+        "ventanas": [
+          {
+            "id": "cursor_models",
+            "nombre": "Pool Cursor Models (mes)",
+            "reinicio": null,
+            "proximo_reinicio": "2026-10-27",
+            "reinicio_vencido": false,
+            "consumo_pct": 14,
+            "fuente": "estimado",
+            "actualizado": "2026-10-04",
+            "estado": "ok",
+            "historial": [
+              {
+                "fecha": "2026-10-04 00:56",
+                "de": 12,
+                "a": 14,
+                "fuente": "estimado",
+                "actor": "cursor"
+              }
+            ]
+          },
+          {
+            "id": "other_models",
+            "nombre": "Pool Other Models (mes)",
+            "reinicio": null,
+            "proximo_reinicio": "2026-10-27",
+            "reinicio_vencido": false,
+            "consumo_pct": 9,
+            "fuente": "panel",
+            "actualizado": "2026-10-03",
+            "estado": "ok",
+            "historial": []
+          }
+        ],
+        "max_pct": 14,
+        "ventana_max": "cursor_models",
+        "estado": "ok"
+      }
+    },
+    "historial": [
+      {
+        "fecha": "2026-10-04 00:56",
+        "herramienta": "claude-code",
+        "ventana": "sesion_5h",
+        "de": 38,
+        "a": 44,
+        "fuente": "estimado",
+        "actor": "claude-code"
+      },
+      {
+        "fecha": "2026-10-04 00:56",
+        "herramienta": "codex",
+        "ventana": "sesion_5h",
+        "de": 22,
+        "a": 26,
+        "fuente": "estimado",
+        "actor": "codex"
+      },
+      {
+        "fecha": "2026-10-04 00:56",
+        "herramienta": "cursor",
+        "ventana": "cursor_models",
+        "de": 12,
+        "a": 14,
+        "fuente": "estimado",
+        "actor": "cursor"
+      }
+    ]
+  },
+  "codigo": null,
+  "alertas": [
+    {
+      "nivel": "aviso",
+      "herramienta": "claude-code",
+      "texto": "Claude Code · Semanal al 74%: bajar a un modelo más liviano, repartir o reordenar la cola. Reinicio: 2026-10-08 09:00."
+    }
+  ],
+  "errores": []
+}

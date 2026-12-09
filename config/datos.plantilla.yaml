@@ -1,0 +1,25 @@
+# Plantilla de tus datos personales. NO la completes acá: este archivo se sube a git.
+#
+# Copiala a ~/.orq/datos.yaml (C:\Users\<vos>\.orq\datos.yaml en Windows) y completá ESA copia.
+# Es una sola para todos los proyectos y vive fuera de cualquier repo. Las IAs no la leen.
+# (Si un proyecto necesita datos propios, puede tener su private/datos.yaml: tiene prioridad.)
+#
+# Cada clave es un marcador: {{EMAIL}}, {{TELEFONO}}… El valor es un texto o una lista de variantes
+# (cómo aparece escrito en tus documentos: "+54 9 11 5555-0000", "1155550000").
+#
+# sensibles: se tapan antes de que una IA lea un texto (marcadores.mjs tokenizar) y frenan cualquier commit.
+# publicos:  las IAs pueden verlos; si aparecen en un commit, solo avisan (con --estricto también frenan).
+# Una clave sin valor se ignora. Valores de ejemplo inventados: reemplazalos todos.
+
+sensibles:
+  EMAIL: ana.ejemplo@example.com
+  TELEFONO: ["+54 9 11 5555-0000", "1155550000"]
+  DNI: null
+  DIRECCION: null
+
+publicos:
+  NOMBRE_COMPLETO: ["Ana Ejemplo", "Ejemplo Ana"]
+  NOMBRE: null
+  APELLIDO: null
+  CIUDAD: null
+  LINKEDIN: null

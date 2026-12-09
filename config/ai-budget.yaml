@@ -1,0 +1,96 @@
+# Completá tus planes con: npm run instalar (o a mano, con los valores del panel de cada servicio).
+# Presupuesto de IA del humano. Lo leen todas las IAs y scripts/build-state.mjs.
+#
+# REGLA (AGENTS.md): JAMÁS sugerir mejorar el plan, subir de nivel, comprar créditos
+# ni contratar otra IA. Cerca del límite solo se baja de modelo, se reparte,
+# se reordena la cola o se pausa hasta el reinicio.
+#
+# Consumo: cada IA suma su estimación al cerrar una tarea (scripts/consumo.mjs, fuente: estimado).
+# El humano lo corrige con el panel real del servicio (fuente: panel).
+#
+#
+# Formato: YAML simple (sin bloques | ni >). Ver docs/formato-yaml.md.
+
+version: 1
+actualizado: null
+
+umbrales:
+  aviso_pct: 70     # desde acá: bajar modelo, repartir o reordenar
+  critico_pct: 90   # desde acá: no asignar más tareas a esa herramienta; pausar hasta el reinicio
+
+herramientas:
+
+  claude-code:
+    servicio: Claude
+    plan: null
+    precio_mes: null
+    panel: claude.ai → Settings > Usage · /status en Claude Code
+    panel_url: https://claude.ai/settings/usage
+    limites_confirmados: false
+    confirmado: null
+    notas: null
+    ventanas:
+      - id: sesion_5h
+        nombre: Sesión (5 h)
+        reinicio: cada 5 h
+        proximo_reinicio: null
+        consumo_pct: 0
+        fuente: estimado
+        actualizado: null
+      - id: semanal
+        nombre: Semanal (todos los modelos)
+        reinicio: día y hora fijos de la cuenta
+        proximo_reinicio: null
+        consumo_pct: 0
+        fuente: estimado
+        actualizado: null
+
+  codex:
+    servicio: ChatGPT (Codex)
+    plan: null
+    precio_mes: null
+    panel: chatgpt.com → Configuración → Uso (Límites del plan) · /status en la CLI
+    panel_url: https://chatgpt.com/settings/usage
+    limites_confirmados: false
+    confirmado: null
+    notas: null
+    ventanas:
+      - id: sesion_5h
+        nombre: Ventana 5 h
+        reinicio: cada 5 h (la ventana arranca con el primer uso)
+        proximo_reinicio: null
+        consumo_pct: 0
+        fuente: estimado
+        actualizado: null
+      - id: semanal
+        nombre: Semanal
+        reinicio: semanal (el panel muestra cuánto falta)
+        proximo_reinicio: null
+        consumo_pct: 0
+        fuente: estimado
+        actualizado: null
+
+  cursor:
+    servicio: Cursor
+    plan: null
+    precio_mes: null
+    panel: cursor.com/dashboard → pestaña Spending
+    panel_url: https://cursor.com/dashboard/spending
+    limites_confirmados: false
+    confirmado: null
+    notas: null
+    ventanas:
+      - id: cursor_models
+        nombre: Pool Cursor Models (mes)
+        reinicio: mensual, con el ciclo de facturación
+        proximo_reinicio: null
+        consumo_pct: 0
+        fuente: estimado
+        actualizado: null
+      - id: other_models
+        nombre: Pool Other Models (mes)
+        reinicio: mensual, con el ciclo de facturación
+        proximo_reinicio: null
+        consumo_pct: 0
+        fuente: estimado
+        actualizado: null

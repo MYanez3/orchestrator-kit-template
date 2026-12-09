@@ -1,0 +1,4 @@
+graphify-out/graph.json merge=graphify
+
+# Historial append-only: en un merge se quedan las líneas de los dos lados
+config/consumo-historial.jsonl merge=union

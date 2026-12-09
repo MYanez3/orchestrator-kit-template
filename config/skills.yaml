@@ -1,0 +1,194 @@
+# Ajustes del kit sobre las skills instaladas con `npx skills` (skills-lock.json).
+# El lock no guarda a qué IA va cada skill y `skills update` no deja elegirlo: después de actualizar,
+# scripts/skills-revisar.mjs vuelve a dejar esto así (npm run skills:actualizar hace las dos cosas).
+
+# Solo para Codex: no van en .claude/skills/. Sus copias de .agents/skills/ no se tocan (Cursor también las ve).
+solo_codex: [imagegen-frontend-web, imagegen-frontend-mobile, image-to-code, ui-ux-pro-max]
+
+# Solo cuando el humano las pide (/nombre o $nombre): disable-model-invocation en todas sus copias.
+solo_a_pedido: [full-output-enforcement, minimalist-ui, review-animations, gsap-react, gsap-scrolltrigger, improve-animations, find-animation-opportunities, pick-ui-library, hyperframes, hyperframes-cli, stageshow, ponytail-review, security-and-hardening, ascii-shader-tsx]
+
+# Archivos que el kit guarda dentro de una skill. La copia buena vive en config/skills-archivos/<skill>/.
+archivos:
+  # command.md de vercel-labs/web-interface-guidelines (MIT), commit 4ecfb9f (2026-10-05). La skill lo bajaba
+  # con WebFetch en cada uso; Claude despachado no tiene red. Para actualizarlo: reemplazá la copia de config/.
+  web-design-guidelines: [command.md]
+  # rules/styling.md de shadcn-ui/ui (MIT), commit e55b60b: el ejemplo de cn() importaba de "cn", que no existe.
+  shadcn: [rules/styling.md]
+
+# Cambios de texto en el SKILL.md de una skill (en todas sus copias): cada "de" se reemplaza por su "a".
+reemplazos:
+  web-design-guidelines:
+    - de: "1. Fetch the latest guidelines from the source URL below"
+      a: "1. Read the guidelines from `command.md` in this skill's folder (local copy kept by the orchestrator-kit; no network needed)"
+    - de: "3. Check against all rules in the fetched guidelines"
+      a: "3. Check against all rules in `command.md`"
+    - de: "Fetch fresh guidelines before each review:"
+      a: "The guidelines live in this skill's folder (dispatched agents have no WebFetch):"
+    - de: "https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/command.md"
+      a: "command.md   (local copy; upstream: vercel-labs/web-interface-guidelines, MIT)"
+    - de: "Use WebFetch to retrieve the latest rules. The fetched content contains all the rules and output format instructions."
+      a: "Read that file with your file tools. It contains all the rules and output format instructions."
+    - de: "1. Fetch guidelines from the source URL above"
+      a: "1. Read `command.md` from this skill's folder"
+    - de: "3. Apply all rules from the fetched guidelines"
+      a: "3. Apply all rules from `command.md`"
+  # Instalada con npx skills no existe ${CLAUDE_PLUGIN_ROOT}: los comandos se corren desde la raíz del repo.
+  ui-ux-pro-max:
+    - de: "${CLAUDE_PLUGIN_ROOT}/.claude/skills/ui-ux-pro-max/"
+      a: ".agents/skills/ui-ux-pro-max/"
+  # Error de tipeo del original (Max.max no existe): el ejemplo tiraba ReferenceError si se copiaba.
+  gsap-scrolltrigger:
+    - de: "Max.max(0, window.innerWidth"
+      a: "Math.max(0, window.innerWidth"
+  # shadcn: al cargarse corría `npx shadcn@latest info --json` (sin red falla y aborta la skill entera) y su
+  # allowed-tools pre-aprobaba la CLI aun con -p, incluido `add`/`init`/`apply`, que instalan o pisan archivos.
+  # Despachada lee components.json y components/ui/; la CLI queda para una sesión interactiva con OK (regla 10).
+  shadcn:
+    - de: "allowed-tools: Bash(npx shadcn@latest *), Bash(pnpm dlx shadcn@latest *), Bash(bunx --bun shadcn@latest *)\n"
+      a: ""
+    - de: "> **IMPORTANT:** Run all CLI commands using the project's package runner:"
+      a: "> **orchestrator-kit:** in a dispatched task (run non-interactively by the orchestrator-kit) never run the shadcn CLI or install packages (`add`, `init`, `apply`, `docs`, `search`, `npm install`): there is no network, and adding or updating components needs the human's OK in an interactive session (AGENTS.md rule 10). Use and edit what is already in `components/ui/`.\n\n> **IMPORTANT:** In an interactive session, run all CLI commands using the project's package runner:"
+    - de: "```json\n!`npx shadcn@latest info --json`\n```\n\nThe JSON above contains the project config and installed components."
+      a: "Read `components.json` at the project root (or the app folder, e.g. `web/`) and list the files in its `ui` alias folder (usually `components/ui/`): that is the project config and the installed components. Framework and package manager come from `package.json` and the lockfile. In an interactive session you can also run `npx shadcn@latest info --json`."
+    - de: "The injected project context contains these key fields:"
+      a: "`components.json` and the project files give these key fields (`npx shadcn@latest info` shows them all, interactive only):"
+    - de: "1. **Get project context** — already injected above. Run `npx shadcn@latest info` again if you need to refresh."
+      a: "1. **Get project context** — read `components.json` and list the `ui` folder (see Current Project Context above)."
+    - de: "**When creating, fixing, debugging, or using a component, always run `npx shadcn@latest docs` and fetch the URLs first.** This ensures you're working with the correct API and usage patterns rather than guessing."
+      a: "**When creating, fixing, debugging, or using a component, check its real API first.** In a dispatched task, read the installed source in `components/ui/`. In an interactive session, you can run `npx shadcn@latest docs` and fetch the URLs. Never guess an API you can't see."
+  # hyperframes y hyperframes-cli: despachadas, solo lint, check y snapshot (sin red ni cuentas). `usage` lee las
+  # credenciales de Claude Code y Codex y `feedback --file-issue` publica el caso; init, preview, render y la elección de
+  # historia quedan para una sesión con el humano. Las skills hermanas del pack no se instalan.
+  hyperframes:
+    - de: "# HyperFrames\n\nHyperFrames renders HTML to video"
+      a: "# HyperFrames\n\n> **orchestrator-kit:** In a dispatched task (run non-interactively by the orchestrator-kit) the task file decides, not this skill's stops: don't wait for a pick or a preview, and leave no process running. Never run `preview`, `render`, `init`, `add`, `skills`, `upgrade`, `auth`, `cloud`, `lambda`, `cloudrun` or `publish`, nor `usage` (it reads the Claude Code and Codex sign-ins), `feedback`, `capture`, `docs`, `browser`, `catalog`, `tts`, `transcribe`, `remove-background`, `media-treatment`, `open`, `catch-up`, `scripts/bake-basemap.mjs` or `locate.mjs auto`: they use the network, an account or big downloads. Work with `lint`, `check --json` and `snapshot`; the human renders. Fonts: only the bundled ones or `@font-face` to a file in `assets/fonts/` (Google Fonts and CDNs are downloaded at compile time and fail offline).\n>\n> Interactive only, with the human's OK: creating the video project (`npx hyperframes init <dir> --skip-skills` with `HYPERFRAMES_SKIP_SKILLS=1`, `HYPERFRAMES_NO_TELEMETRY=1` and `HYPERFRAMES_NO_UPDATE_CHECK=1` set, and `hyperframes` pinned in its `package.json` so `npx` never downloads it), the first `npx hyperframes browser ensure` (it downloads Chrome), the preview and the render (one at a time, `--quality draft` while iterating). Never `auth login`. Needs Node 22+ and FFmpeg: check with `npx hyperframes doctor --json`; on Windows set `HYPERFRAMES_FFMPEG_PATH` and `HYPERFRAMES_FFPROBE_PATH` if they are not on PATH.\n>\n> Not installed in this kit: `/hyperframes-registry`, `/media-use`, `/figma`, `/slideshow`, `/remotion-to-hyperframes`, `/reverse-any-video`. Where a reference sends you to one, write it by hand or ask the human.\n\nHyperFrames renders HTML to video"
+    - de: "; at the start of a new video, `npx hyperframes usage --json` reports the person's remaining plan usage (say \"unknown\" when it is)."
+      a: "."
+    - de: "A new project: `npx hyperframes init <dir>`. A website as the subject: `npx hyperframes capture <url> --json`."
+      a: "A new project (interactive, with the human's OK): `npx hyperframes init <dir> --skip-skills`. A website as the subject (interactive): `npx hyperframes capture <url> --skip-vision --json`."
+    - de: "Before hand-writing a named effect, transition, caption style, chart or card, search the registry (`/hyperframes-registry`). Any media (a presenter or avatar, footage, voice, music): `/media-use`, which says when HeyGen is needed and what is free."
+      a: "The registry (`/hyperframes-registry`) and `/media-use` are not installed in this kit: write effects, transitions, caption styles, charts and cards by hand, and use only the media the human put in `assets/`."
+    - de: "11. Grades, grain, blur and vignettes on footage go through `npx hyperframes media-treatment` (`/media-use`), never CSS filters."
+      a: "11. Grades, grain, blur and vignettes on footage: `media-treatment` (`/media-use`) is not available in this kit, so the human treats the footage before it goes into `assets/`; never CSS filters."
+    - de: "the person picks unless they asked for the file or no stops. Then `SPEC.md`"
+      a: "the person picks unless they asked for the file or no stops; in a dispatched task the storyline comes from the task file, and if it has none, write the three in `STORYLINES.md` and block the task so the human picks. Then `SPEC.md`"
+    - de: "Render when the person approves the Studio preview, asks for the file or asks for no stops, after your check and review pass; otherwise stop at the preview and wait."
+      a: "Render only in an interactive session, when the person approves the Studio preview or asks for the file, after your check and review pass. A dispatched task stops after check, snapshot and review: the human previews and renders."
+    - de: "## The HyperFrames desktop app\n\nCall it \"the HyperFrames desktop app\", never \"Studio\"; offer it as the better way to keep editing, not the only one.\n\n- Before the delivery render of a new video, open the Studio preview, even in no-questions mode, and say they can edit there. If `preview` printed \"Keep editing by chatting with Framey\", add that the **Edit with Framey** button opens the app.\n- After the delivery render, pass on its Framey line in your own words: offer to run the `hyperframes open` it names or give its download link; else say nothing (autonomous: the delivery note).\n- When any command says to run `catch-up`, run `npx hyperframes catch-up [dir]` before your next change; what it lists is their work, not a new request.\n\n"
+      a: ""
+    - de: "Decks: `/slideshow`. Remotion source: `/remotion-to-hyperframes`. Copy a video: `/reverse-any-video`. Figma: `/figma`. Skills and the pinned CLI: `references/skill-lifecycle.md`."
+      a: "Not installed in this kit: `/slideshow`, `/remotion-to-hyperframes`, `/reverse-any-video`, `/figma`. Skills are installed and updated by the orchestrator-kit, never with `npx hyperframes skills`."
+  hyperframes-cli:
+    - de: "# HyperFrames CLI\n\nRun `npx hyperframes"
+      a: "# HyperFrames CLI\n\n> **orchestrator-kit:** In a dispatched task (run non-interactively by the orchestrator-kit) work with `lint`, `check --json` and `snapshot`; reading the project (`info`, `compositions`, `timeline --json`) and `timeline` edits are fine too. Never run `preview`, `render`, `init`, `add`, `skills`, `upgrade`, `auth`, `cloud`, `lambda`, `cloudrun` or `publish`, nor `usage` (it reads the Claude Code and Codex sign-ins), `feedback`, `capture`, `docs`, `browser`, `catalog`, `tts`, `transcribe`, `remove-background`, `media-treatment`, `open`, `catch-up`, `scripts/bake-basemap.mjs` or `locate.mjs auto`: they use the network, an account or big downloads. The human renders. Leave no process running.\n>\n> Interactive only, with the human's OK: creating the video project (`npx hyperframes init <dir> --skip-skills` with `HYPERFRAMES_SKIP_SKILLS=1`, `HYPERFRAMES_NO_TELEMETRY=1` and `HYPERFRAMES_NO_UPDATE_CHECK=1` set, and `hyperframes` pinned in its `package.json` so `npx` never downloads it), the first `npx hyperframes browser ensure` (it downloads Chrome), the preview and the render (one at a time, `--quality draft` while iterating). Never `auth login`. Needs Node 22+ and FFmpeg: check with `npx hyperframes doctor --json`; on Windows set `HYPERFRAMES_FFMPEG_PATH` and `HYPERFRAMES_FFPROBE_PATH` if they are not on PATH.\n\nRun `npx hyperframes"
+    - de: "| Reuse | `catalog`, `add` (`/hyperframes-registry`) |"
+      a: "| Reuse | not in this kit (`/hyperframes-registry` is not installed; `catalog` and `add` use the network) |"
+    - de: "| Media and sound | `media-treatment`, `grade-compare`, `remove-background`, `tts`, `transcribe`, `beats`, `normalize-audio` (`/media-use`) |"
+      a: "| Media and sound | `grade-compare`, `beats`, `normalize-audio`; `media-treatment`, `remove-background`, `tts` and `transcribe` are not for this kit (they download models or need `/media-use`, not installed) |"
+    - de: "4. `npx hyperframes preview --background`, check"
+      a: "4. Interactive only (a dispatched task stops at step 3): `npx hyperframes preview --background`, check"
+    - de: "; paid plan: `cloud render --fps <data-fps> --quality high -o out.mp4`)"
+      a: "; one render at a time, in an interactive session)"
+    - de: "| Hosted, no local Chrome or FFmpeg | `cloud render` (`references/cloud.md`) |\n| Your own AWS or GCP | `lambda render`, `cloudrun render` (`references/lambda.md`, `references/cloudrun.md`) |\n"
+      a: ""
+    - de: "After a verified render, send one `feedback --rating`, plus a report for anything the person asked for that HyperFrames can't do, unless telemetry is off: `references/feedback.md`.\n\n"
+      a: ""
+    - de: "| Chrome missing or won't start | `npx hyperframes browser ensure`;"
+      a: "| Chrome missing or won't start | interactive only: `npx hyperframes browser ensure` (it downloads Chrome);"
+  # stageshow: despachada filma (el gold copiado al proyecto con --still y la pieza con --gate) solo contra el dev
+  # server del proyecto, con las capturas en logs/stageshow/ y sin dejar procesos; sin npm install/dev en la carpeta de
+  # la skill, sin subagentes (la revisión de "ojo fresco" es autorrevisión) y sin copiar kit/ ni sumar dependencias
+  # (regla 10). Los íconos de assets/, los logos de kit/brands/ y los estudios de productos reales no van en nada publicado.
+  stageshow:
+    - de: "# Stageshow\n\nMiniature product UI"
+      a: "# Stageshow\n\n> **orchestrator-kit:** In a dispatched task (run non-interactively by the orchestrator-kit):\n>\n> - Never run `npm install`, `npm run dev`, `npm run typecheck` or `npm run check:css` in this skill's folder, and leave no process running: if you start the project's dev server to film, stop it before you finish.\n> - Film with this skill's script (`node .claude/skills/stageshow/scripts/film.mjs …` in Claude Code, `.agents/skills/stageshow/…` in Codex), only against the project's dev server, and only if `playwright-core` resolves from the project and Chrome is installed (or `CHROME_PATH` is set). If either is missing, block the task with that reason (`node scripts/move.mjs T-NNN bloqueada --motivo \"…\"`) and install nothing. Write every film under `logs/stageshow/` (`--out logs/stageshow/<name>.png`), never `shots/`.\n> - Film the gold in the project, not in this skill's playground: copy the closest example into the project, mount it where your piece will live, film it with `--still` (`--out logs/stageshow/gold.png`) before you change anything, then adapt it. Film your own piece with `--gate` as step 7 says.\n> - The fresh-eye review (`references/review.md`, and wherever `references/rehearse.md` or `references/verify.md` ask for a reviewer) is a self-review against that file, written into `REHEARSAL.md`; never launch a subagent. If ten film runs leave the frame unchanged, block the task for the human.\n> - Never copy `kit/` or add dependencies (`lucide-react`, `playwright-core`, `postcss`): that happens once, in an interactive session with the human's OK (AGENTS.md rule 10). Use and edit the kit already in the project; if it isn't there, block the task.\n>\n> Always: a video for social media is `/hyperframes`; an animation that lives in the page is this skill. Never put the app icons of `assets/app-icons.ts`, the logos of `kit/brands/` or the real-product studies (Figma, Linear, Slack, Gmail and the rest, and `hero-demo`'s Claude Code welcome box) in anything published: they are not covered by the MIT license (`NOTICE.md`). When `kit/` is copied, `kit/brands/` keeps its `LICENSE-*.txt` and `SOURCES.md`.\n\nMiniature product UI"
+    - de: "and film it (`node scripts/film.mjs \"<preview>/?capture=<gold>\" --select '#example' --still --out gold.png`; `npm run dev` serves the preview)."
+      a: "and film it (`node scripts/film.mjs \"<preview>/?capture=<gold>\" --select '#example' --still --out gold.png`; `npm run dev` serves the preview, interactive only; in a dispatched task, film it in the project as the orchestrator-kit note above says)."
+    - de: "Copy its folder into your project as the starting point; don't rewrite it from a glance. The quickest loop:"
+      a: "Copy its folder into your project as the starting point; don't rewrite it from a glance. In a dispatched task copy only the example, never `kit/`: the kit must already be in the project, copied before with the human's OK; point the example's kit import at that copy. In an interactive session, the quickest loop:"
+    - de: "a fresh-eye review (`references/review.md`) and `REHEARSAL.md`"
+      a: "a fresh-eye review (`references/review.md`; in a dispatched task a self-review against it, never a subagent) and `REHEARSAL.md`"
+    - de: "Run everything with `npm install` and `npm run dev`."
+      a: "In an interactive session, run them with `npm install` and `npm run dev` in this skill's folder; in a dispatched task, copy the one you need into the project and film it there."
+    - de: "Copy `kit/` into the project and import from `kit/index.ts`."
+      a: "Copy `kit/` into the project (once, in an interactive session with the human's OK; a dispatched task uses the copy already there) and import from `kit/index.ts`."
+  # animate-expo es para React Native/Expo y no se instala: los proyectos del kit son web.
+  animate:
+    - de: "or build for React Native (that's `animate-expo`)."
+      a: "or build for React Native (`animate-expo`, not installed in this kit: its projects are web)."
+  # ponytail-review: despachada no hay git; revisa lo que nombra la tarea o se bloquea.
+  ponytail-review:
+    - de: "  if there are none.\n- Read the diff, then the code it touches"
+      a: "  if there are none.\n- **orchestrator-kit:** In a dispatched task (run non-interactively) there is no git: no diff, log, branch or PR. Review the files, or the task, that the task file names, reading them and their tests directly. If it names nothing to review, block the task with that reason (`node scripts/move.mjs T-NNN bloqueada --motivo \"…\"`). The report is your final answer (the dispatcher keeps it in `logs/`); put the `Verdict:` line in the closing note (`--nota`).\n- Read the diff (or, without git, the named files), then the code it touches"
+  # security-and-hardening: despachada no corre npm audit/ci ni git (los deja en la nota) y lo de "Ask First" va a esperando-humano.
+  security-and-hardening:
+    - de: "# Security and Hardening\n\n## Overview"
+      a: "# Security and Hardening\n\n> **orchestrator-kit:** In a dispatched task (run non-interactively by the orchestrator-kit):\n>\n> - Never run `npm audit`, `npm ci`, `npm install`, any other package-manager command, or `git` (including `git diff --cached`). List the ones that apply in your closing note (`--nota`) so the human runs them.\n> - \"Ask First\" items are not questions to wait on: stop and move the task with `node scripts/move.mjs T-NNN esperando-humano --motivo \"…\"` naming the change that needs approval (or `bloqueada` if you cannot go on). Nobody will answer a question.\n> - The `observability-and-instrumentation` skill it mentions is not installed; ignore that pointer.\n\n## Overview"
+
+# Qué skills pide cada tipo de tarea. La orquestadora las pone al crearla (node scripts/new.mjs task … --tipo pantalla,bug);
+# el despachador se las pide a la IA y, al cerrar, verifica en su registro que las haya abierto: si no, no integra.
+# Solo se piden las instaladas en el repo. Las pesadas (test-driven-development ~4.000 tokens) solo donde suman.
+por_tipo:
+  pantalla: [design-taste-frontend, web-design-guidelines, shadcn]        # pantalla o componente nuevo
+  rediseno: [redesign-existing-projects, web-design-guidelines, shadcn]   # mejorar una pantalla que ya existe
+  animacion: [animate, review-animations]                                 # movimiento de la interfaz
+  bug: [debugging-and-error-recovery, test-driven-development]            # algo que andaba y se rompió
+  logica: [test-driven-development]                                       # lógica nueva o cambio de comportamiento
+  seguridad: [security-and-hardening]                                     # auth, datos, secretos, entradas
+  video: [hyperframes, hyperframes-cli]                                   # video de demo con HyperFrames (render interactivo)
+  revision: [ponytail-review]                                            # revisar una tarea o archivos nombrados (asignarla a otra IA que la autora)
+  ilustracion: [stageshow]                                                # UI de producto ilustrativa en la página (no sumarle design-taste-frontend ni minimalist-ui)
+  ascii: [ascii-shader-tsx]                                               # arte ASCII o dither en una página (no sumarle design-taste-frontend)
+
+# Igual que reemplazos, pero un mismo par para varias skills.
+reemplazos_comunes:
+  # Las skills de Emil, invocadas sin pregunta, solo saludan y esperan. Despachadas no hay quien conteste
+  # y la tarea quedaba en el saludo: el saludo queda solo para un chat interactivo sin pedido.
+  - skills: [animate, review-animations, improve-animations, find-animation-opportunities, pick-ui-library]
+    de: "When this skill is first invoked without a specific question, respond only with:"
+    a: "Only when this skill is invoked bare in an interactive chat (no request, no task file), greet with:"
+  - skills: [animate, review-animations, improve-animations, find-animation-opportunities, pick-ui-library]
+    de: "Do not provide any other information until the user asks a question."
+    a: "Then wait for the request. If there is a request or a task, or you run non-interactively (dispatched by the orchestrator-kit), skip the greeting and do the work."
+
+# De qué commit sale cada pack (skills-lock.json no guarda el commit; npm run skills:actualizar trae el último).
+# addyosmani/agent-skills (MIT): debugging-and-error-recovery, test-driven-development.
+#   Revisadas completas en el commit 1401c8b (2026-10-03). Sus anexos del pack van en .claude/references/ y
+#   .agents/references/ (las skills los citan como ../../references/*.md): testing-patterns.md.
+#   security-and-hardening: revisada completa en e997ac5 (2026-11-23) el 2026-11-25, a pedido, para las 3 IAs, tipo seguridad.
+#   Trae sus anexos dentro de la carpeta (references/hardening-patterns.md y references/shared/security-checklist.md).
+#   code-review-and-quality: revisada en e997ac5 y NO se instala: duplica a ponytail-review, pesa ~21 KB, se activa "before merging
+#   any change" y sus pasos con git, preguntas y test de mutación no andan despachados.
+#   context-engineering: revisada en aeac41d (2026-10-13) y NO se instala. Pesa ~3.900 tokens, pide cargarse al empezar cada
+#   sesión y repite lo que el kit ya hace (AGENTS.md, docs/index.md, grafo, hooks de compactación, reglas 4 y 5).
+# vercel-labs/agent-skills (MIT): web-design-guidelines, revisada en 063bee9 (2026-08-28).
+# shadcn-ui/ui (MIT): shadcn, revisada completa en e55b60b (2026-10-24), automática, para las 3 IAs y solo en proyectos
+#   con components.json (otro proyecto). Ajustes: reemplazos (sin allowed-tools ni npx al cargar) y archivos (rules/styling.md).
+#   migrate-radix-to-base, del mismo repo, NO se instala: los proyectos ya parten de Base UI.
+# nextlevelbuilder/ui-ux-pro-max-skill (MIT): ui-ux-pro-max, revisada en 15cc30a (2026-10-08). Solo esa: las
+#   otras del repo (design, banner-design) usan APIs de imágenes con API key, prohibidas por la regla 1.
+# Leonxlnx/taste-skill (MIT): design-taste-frontend, redesign-existing-projects, full-output-enforcement,
+#   imágenes y minimalist-ui (revisada en b482f7a, 2026-10-07).
+# emilkowalski/skills (MIT): animate (con RECIPES.md), review-animations (con STANDARDS.md), improve-animations (con AUDIT.md
+#   y PLAN-TEMPLATE.md), find-animation-opportunities y pick-ui-library, revisadas en e8a175d (2026-10-02). Las tres
+#   últimas van a pedido: animate las nombra; improve-animations lanza hasta 8 subagentes y escribe en plans/.
+#   No va animate-expo (React Native/Expo).
+# greensock/gsap-skills (MIT, oficial de GreenSock): gsap-react y gsap-scrolltrigger, revisadas en aed9cfd (2026-04-21).
+#   Solo esas dos: las otras seis del repo suman ~650 tokens de descripción. Van a pedido porque dicen "Recommend GSAP… unless"
+#   y empujarían GSAP por sobre Motion. GSAP usa la licencia Standard No Charge de Webflow (gratis, no open source).
+# heygen-com/hyperframes (Apache 2.0): hyperframes y hyperframes-cli, revisadas completas en c14d92a (2026-11-02; sin cambios
+#   desde 6fd96dd, CLI 0.9.4). A pedido, para las 3 IAs, tipo video. Pesan ~1,4 MB por copia (casi todo referencias y fuentes OFL).
+#   NO se instalan hyperframes-registry, media-use, figma, slideshow, reverse-any-video ni remotion-to-hyperframes: usan red,
+#   cuentas o modelos que se bajan. Remotion (remotion-dev/skills) se descartó en T-039.
+# benjitaylor/skills (MIT, Benji Taylor): stageshow v1.1.1, revisada en 299140f (2026-11-04) el 2026-11-06. A pedido, para Claude
+#   Code y Codex (Cursor la ve igual por .agents/skills), tipo ilustracion. Scripts sin red: abren el Chrome local con playwright-core
+#   (en los proyectos lo resuelve el playwright de la raíz). ~3,2 MB y 372 archivos por copia; se instala entera (teaching/ y
+#   playground/ los citan sus pasos). No son MIT: assets/app-icons.ts y los logos de kit/brands/ (ver su NOTICE.md).
+# DietrichGebert/ponytail (MIT): ponytail-review v5.3.3, revisada completa en ebd8654 (2026-11-22) el 2026-11-25. A pedido
+#   (su descripción compite con /code-review), para las 3 IAs, tipo revision. Solo SKILL.md, sin scripts ni red. NO se instalan el
+#   plugin, sus hooks, `ponytail` ni las otras ponytail-*; la copia de .openclaw/skills/ tampoco.
+# Codeptor/ascii-shader-tsx (MIT según su README y SKILL.md; el repo no trae archivo LICENSE): ascii-shader-tsx, revisada
+#   completa en c2bec99 (2026-03-19) el 2026-12-09. A pedido (su descripción se activa con casi cualquier efecto visual), para las
+#   3 IAs, tipo ascii. Solo SKILL.md y 9 referencias (~174 KB), sin scripts ni red: escribe un .tsx con React y Canvas 2D.
+#   El modo webcam usa getUserMedia (el navegador pide permiso); npx skills mostró un aviso MEDIUM de Snyk (1 hallazgo).

@@ -1,0 +1,4 @@
+# Cursor no puede leer esto con Agent, Tab, Inline Edit ni @menciones.
+# (Ya lo excluye .gitignore; se repite acá por si alguien cambia el .gitignore.)
+# Ojo: la terminal del Agent no queda bloqueada. La regla 3 de AGENTS.md cubre ese caso.
+private/

@@ -1,0 +1,23 @@
+# Qué NO entra al grafo de Graphify (se suma a .gitignore, que Graphify ya respeta).
+# Datos personales: nunca, ni siquiera tokenizados.
+private/
+seguro/
+
+# Generados o de ejemplo: ruido para el grafo
+orchestration-state.json
+modules/orquestacion/demo-state.json
+modules/orquestacion/demo-global.json
+graphify-out/
+node_modules/
+*.tmp
+
+# Skills, reglas y configuración de las IAs: no son código del proyecto y eran más de la mitad del grafo
+.agents/
+.claude/
+.codex/
+.cursor/
+
+# Estado del kit: se lee de orchestration-state.json, no del grafo
+tasks/
+handoffs/
+reportes-kit/

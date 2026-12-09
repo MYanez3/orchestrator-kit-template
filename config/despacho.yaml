@@ -1,0 +1,13 @@
+# Interruptor y opciones del despachador (scripts/despachar.mjs).
+activo: true                 # false = no lanza nada nuevo (lo que está corriendo termina)
+max_tareas: 3                # tope de lanzamientos por corrida
+max_minutos_por_tarea: 45    # pasado ese tiempo se corta y la tarea queda bloqueada
+max_minutos_integracion: 30  # tope de cada comando al integrar (tests, npm ci); pasado eso se corta y la tarea queda bloqueada
+intervalo_s: 20              # cada cuánto revisa la cola
+medir_cada_s: 180            # medir-consumo.mjs y serve.mjs --watch (consumo real Codex/Claude)
+checkpoint_min: 10           # commit de avance en la rama de la tarea cada N minutos
+integrar: auto               # auto = merge local si pasan tests y verificar · manual = deja la rama
+push: false                  # decisión pendiente del humano: el despachador no hace push
+comando_tests: npm test
+worktrees: ../.orq-worktrees # relativo al repo; cada tarea va en <worktrees>/<repo>/<T-NNN>
+logs_dias: 14                # la limpieza borra logs más viejos que esto

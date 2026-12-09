@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b0b12" />
+    <title>Orquestación</title>
+    <style>
+      :root { color-scheme: dark; }
+      html, body { margin: 0; background: #0b0b12; }
+      html[data-orq-tema="light"] { color-scheme: light; }
+      html[data-orq-tema="light"], html[data-orq-tema="light"] body { background: #f6f5f2; }
+      main { max-width: 1280px; margin: 0 auto; padding: 16px; }
+    </style>
+    <script type="module" src="./orquestacion.js"></script>
+  </head>
+  <body>
+    <main>
+      <!-- ?demo o ?demo=global: ejemplo local o multiproyecto; ?src=<url> lee otro JSON. -->
+      <!-- #consumo o #codigo en la URL abren esa solapa (sync-hash). -->
+      <orquestacion-panel id="panel" src="../../orchestration-state.json" demo-src="./demo-state.json" refresh="5" sync-hash></orquestacion-panel>
+    </main>
+    <script type="module">
+      const params = new URLSearchParams(location.search);
+      const panel = document.getElementById('panel');
+      if (params.get('demo') === 'global') {
+        panel.setAttribute('demo-src', './demo-global.json');
+        customElements.whenDefined('orquestacion-panel').then(() => panel.loadDemo());
+      } else if (params.has('demo')) customElements.whenDefined('orquestacion-panel').then(() => panel.loadDemo());
+      else if (params.get('src')) panel.setAttribute('src', params.get('src'));
+    </script>
+  </body>
+</html>

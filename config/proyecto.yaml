@@ -1,0 +1,8 @@
+# Datos del proyecto que muestra el módulo Orquestación. /new-project lo completa.
+nombre: orchestrator-kit
+descripcion: Template reutilizable para orquestar Claude Code, Cursor y Codex desde archivos.
+fase: 1
+spec: null
+creado: 2026-12-09
+# Repos remotos (url, rol: principal|origen|tesis|otro, visibilidad: privado|publico). Ver scripts/remotos.mjs.
+repos: []

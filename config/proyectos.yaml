@@ -1,0 +1,5 @@
+# Proyectos que alimentan el panel multiproyecto. Las rutas son relativas al kit; no se publican.
+proyectos:
+  - id: kit
+    nombre: Orchestrator Kit
+    ruta: .

@@ -1,0 +1,43 @@
+{
+  "name": "orchestrator-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Template para orquestar Claude Code, Cursor y Codex desde archivos",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "instalar": "node scripts/instalar.mjs",
+    "state": "node scripts/build-state.mjs",
+    "state:check": "node scripts/build-state.mjs --strict",
+    "watch": "node scripts/build-state.mjs --watch",
+    "panel": "node scripts/serve.mjs --watch",
+    "build:web": "node scripts/build-web.mjs",
+    "task": "node scripts/new.mjs task",
+    "handoff": "node scripts/new.mjs handoff",
+    "move": "node scripts/move.mjs",
+    "consumo": "node scripts/consumo.mjs",
+    "medir": "node scripts/medir-consumo.mjs",
+    "scaffold": "node scripts/scaffold.mjs",
+    "graph": "graphify update .",
+    "graph:setup": "node scripts/graphify-setup.mjs",
+    "graph:check": "node scripts/graphify-setup.mjs --check",
+    "tokenizar": "node scripts/marcadores.mjs tokenizar",
+    "completar": "node scripts/marcadores.mjs completar",
+    "verificar": "node scripts/marcadores.mjs verificar",
+    "test": "node --test --test-timeout=300000 \"scripts/test/*.test.mjs\"",
+    "despachar": "node scripts/despachar.mjs",
+    "despachar:seco": "node scripts/despachar.mjs --seco",
+    "tildar": "node scripts/tildar.mjs",
+    "limpiar": "node scripts/limpiar.mjs",
+    "skills:revisar": "node scripts/skills-revisar.mjs",
+    "skills:actualizar": "npx --yes skills update -p -y && node scripts/skills-revisar.mjs --arreglar",
+    "remotos": "node scripts/remotos.mjs chequear",
+    "recorrer": "node scripts/recorrer.mjs",
+    "plantilla": "node scripts/exportar-plantilla.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

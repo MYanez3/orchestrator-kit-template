@@ -1,0 +1,38 @@
+# Datos personales: nunca al repo
+private/*
+!private/README.md
+
+# Versiones tokenizadas de private/ (sin identificadores, pero siguen siendo datos personales)
+seguro/*
+!seguro/README.md
+
+# Generado por scripts/build-state.mjs (se regenera desde tasks/ y handoffs/)
+orchestration-state.json
+
+# Generado por scripts/build-web.mjs (deploy en Cloudflare Pages)
+dist/
+*.tmp
+
+# Grafo de Graphify: local, tiene rutas absolutas de esta máquina (se regenera con `graphify update .`)
+graphify-out/
+*.graphify-bak
+*.bak
+
+# Secretos
+.env
+.env.*
+
+# Estado local de herramientas
+node_modules/
+.claude/settings.local.json
+docs/.obsidian/workspace*.json
+docs/.obsidian/cache
+.DS_Store
+Thumbs.db
+
+# Salida de las IAs lanzadas por el despachador o a mano por CLI
+logs/
+
+# Videos de HyperFrames: renders y artefactos de revisión no van a git
+video/*/renders/
+video/*/.hyperframes/

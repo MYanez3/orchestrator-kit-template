@@ -1,0 +1,42 @@
+# Ruteo en formato máquina: lo usa scripts/despachar.mjs.
+# La explicación (por qué este orden, qué está prohibido) está en config/model-routing.md.
+# Si cambiás uno, cambiá el otro.
+
+# Opciones por complejidad, en orden de preferencia.
+opciones:
+  mecanica:
+    - herramienta: codex
+      modelo: gpt-6-luna
+      esfuerzo: high          # Luna: la doc de Codex recomienda arrancar en High
+    - herramienta: cursor
+      modelo: Composer 2.5
+    - herramienta: claude-code
+      modelo: haiku
+  rutina:
+    - herramienta: cursor
+      modelo: Composer 2.5
+    - herramienta: codex
+      modelo: gpt-6.1-sol
+      esfuerzo: light
+    - herramienta: claude-code
+      modelo: sonnet
+  compleja:
+    - herramienta: claude-code
+      modelo: opusplan
+    - herramienta: codex
+      modelo: gpt-6.1-sol
+      esfuerzo: high
+    - herramienta: cursor
+      modelo: Grok 4.7
+
+# Escalera para bajar de modelo en zona de aviso, de más pesado a más liviano ("modelo|esfuerzo").
+escaleras:
+  claude-code: [opus, opusplan, sonnet, haiku]
+  codex: ["gpt-6.1-sol|high", "gpt-6.1-sol|medium", "gpt-6.1-sol|light", "gpt-6-luna|high"]
+  cursor: [Grok 4.7, Composer 2.5]
+
+# Fragmentos de nombre que el despachador nunca usa (model-routing.md §4).
+prohibidos:
+  claude-code: [fable, best]
+  codex: [astra, gpt-5.5]
+  cursor: [fable, fast, auto]

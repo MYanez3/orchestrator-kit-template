@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "Shell(git)",
+      "Shell(gh)",
+      "Shell(curl)",
+      "Shell(wget)",
+      "Shell(irm)",
+      "Shell(iwr)",
+      "Shell(Invoke-WebRequest)",
+      "Shell(Invoke-RestMethod)",
+      "Shell(winget)",
+      "Shell(choco)",
+      "Shell(pip)",
+      "Shell(uv)",
+      "Shell(npx)",
+      "Shell(rm)",
+      "Shell(rmdir)",
+      "Shell(del)",
+      "Shell(Remove-Item)",
+      "Read(private/**)",
+      "Read(.env*)",
+      "Write(private/**)",
+      "Write(.git/**)",
+      "Write(.cursor/**)",
+      "Write(.claude/**)",
+      "Write(.codex/**)",
+      "Write(AGENTS.md)",
+      "Write(CLAUDE.md)",
+      "Write(config/model-routing.md)",
+      "Write(config/ai-budget.yaml)",
+      "Read(**/private/**)",
+      "Write(**/private/**)"
+    ]
+  }
+}
